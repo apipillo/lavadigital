@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Secuencia</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{background:#000;overflow-x:hidden}
+
+  /* Franja de colores arriba y abajo (sin texto) */
+  .franja{position:fixed;top:0;left:0;right:0;height:28px;z-index:80;
+    background:linear-gradient(90deg,#00E5FF,#FF2BD6,#FF7A00,#B6FF00)}
+  .franja.bottom{top:auto;bottom:0}
+  .barra{position:fixed;top:28px;left:0;height:3px;z-index:79;width:0;
+    background:linear-gradient(90deg,#00E5FF,#FF2BD6,#FF7A00,#B6FF00)}
+
+  /* Única escena continua (altura proporcional a los pasos) */
+  .stage{position:relative;height:calc(var(--pasos, 197) * 10vh)}
+  .fixed{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+  /* Indicador numérico (sin letras) */
+  .hud{position:fixed;left:14px;bottom:42px;z-index:70;
+    background:rgba(8,7,12,.85);border:1px solid rgba(255,255,255,.16);
+    padding:8px 12px;border-radius:8px;font-size:.78rem;color:#B9B6C9;
+    backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+  .hud b{color:#F5F1E8}
+
+  @media (prefers-reduced-motion: reduce){
+    .stage{height:auto}
+    .fixed{position:relative;height:60vh}
+  }
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<div class="barra" id="barra"></div>
+<div class="franja bottom"></div>
+
+<div class="stage" id="stage">
+  <div class="fixed">
+    <canvas id="lienzo" width="1280" height="720"></canvas>
+  </div>
+</div>
+
+<div class="hud" id="hud"><b id="hpaso">1</b>/<span id="htotal">197</span> · <span id="horig">0</span> · <span id="hpct">0</span>%</div>
+
+<script>
+(function(){
+  'use strict';
+  const TOTAL_ORIGINALES = 240;
+
+  // Fotogramas ELIMINADOS (números globales 0–239)
+  const ELIMINADOS = new Set([
+    56,57,58,59,
+    62,63,
+    115,116,117,118,119,
+    166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,
+    202,203,204,205,206,
+    236,237
+  ]);
+
+  // Secuencia: los conservados, en orden
+  const SECUENCIA = [];
+  for(let i = 0; i < TOTAL_ORIGINALES; i++){
+    if(!ELIMINADOS.has(i)) SECUENCIA.push(i);
+  }
+  document.documentElement.style.setProperty('--pasos', SECUENCIA.length);
+
+  // En deploy, todos los frames viven en frames/ con su número global
+  const srcFor = g => 'frames/f' + String(g).padStart(3, '0') + '.webp';
+
+  const stage  = document.getElementById('stage');
+  const canvas = document.getElementById('lienzo');
+  const ctx    = canvas.getContext('2d');
+  const hpaso  = document.getElementById('hpaso');
+  const htotal = document.getElementById('htotal');
+  const horig  = document.getElementById('horig');
+  const hpct   = document.getElementById('hpct');
+  const barra  = document.getElementById('barra');
+  htotal.textContent = SECUENCIA.length;
+
+  // Carga perezosa por ventana: mantiene precargados ±60 pasos alrededor
+  const imgs = new Array(SECUENCIA.length);
+  const pedidos = new Set();
+  let deseado = 0;
+
+  function asegurarVentana(paso){
+    const desde = Math.max(0, paso - 60);
+    const hasta = Math.min(SECUENCIA.length - 1, paso + 60);
+    for(let i = desde; i <= hasta; i++){
+      if(pedidos.has(i)) continue;
+      pedidos.add(i);
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { pintar(deseado); };
+      im.src = srcFor(SECUENCIA[i]);
+      imgs[i] = im;
+    }
+  }
+
+  let current = -1;
+  function pintar(paso){
+    if(paso === current) return;
+    const im = imgs[paso];
+    if(!im || !im.complete || !im.naturalWidth) return;
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const scale = Math.max(canvas.width / iw, canvas.height / ih);
+    const dw = iw * scale, dh = ih * scale;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(im, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    current = paso;
+    hpaso.textContent = paso + 1;
+    horig.textContent = SECUENCIA[paso];
+  }
+
+  function onScroll(){
+    const rect = stage.getBoundingClientRect();
+    const total = stage.offsetHeight - window.innerHeight;
+    const passed = Math.min(Math.max(-rect.top, 0), total);
+    const pct = total > 0 ? passed / total : 0;
+    const idx = Math.min(SECUENCIA.length - 1, Math.floor(pct * SECUENCIA.length));
+    hpct.textContent = Math.round(pct * 100);
+    barra.style.width = (pct * 100) + '%';
+    deseado = idx;
+    asegurarVentana(idx);
+    pintar(deseado);
+  }
+
+  asegurarVentana(0);
+  (function espera(){
+    if(imgs[0] && imgs[0].complete){ pintar(deseado); } else { setTimeout(espera, 60); }
+  })();
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
