@@ -1,0 +1,24 @@
+/* MODO INSPECTOR (solo con ?dep=1) — para dar instrucciones de transiciones y posiciones */
+#ovInspect{position:fixed;left:0;right:0;bottom:30px;height:46px;z-index:95;pointer-events:auto;
+  background:rgba(5,6,15,.92);border-top:1px solid #f5f1e826;backdrop-filter:blur(6px);user-select:none}
+#ovInspect .pista{position:relative;width:100%;height:26px;margin-top:4px}
+#ovInspect .seg{position:absolute;top:4px;height:14px;border-radius:3px;opacity:.85;min-width:3px}
+#ovInspect .seg.act{height:20px;top:1px;box-shadow:0 0 10px currentColor;opacity:1}
+#ovInspect .seg span{display:block;font:700 8px/14px system-ui;color:#08070C;white-space:nowrap;overflow:hidden;padding:0 2px}
+#ovInspect .ruler{position:relative;height:14px;font:10px/14px system-ui;color:#8a8698}
+#ovInspect .ruler span{position:absolute;transform:translateX(-50%)}
+#ovInspect .cursor{position:absolute;top:0;bottom:0;width:2px;background:#FF3B30;box-shadow:0 0 8px #FF3B30;pointer-events:none}
+#ovInspect .cursor b{position:absolute;top:-2px;left:4px;font:800 10px/1 system-ui;color:#fff;background:#FF3B30;padding:2px 5px;border-radius:4px;white-space:nowrap}
+#ovLabel{position:fixed;z-index:96;pointer-events:none;background:#FF3B30;color:#fff;font:800 12px/1.2 system-ui;
+  padding:6px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(255,59,48,.45);max-width:78vw}
+#ovLabel small{display:block;font-weight:500;font-size:10px;opacity:.95}
+#ovLabel::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#FF3B30;border-bottom:0}
+#ovLabel.arriba::after{bottom:auto;top:-8px;border-top:0;border-bottom-color:#FF3B30}
+#ovPanel{position:fixed;left:10px;top:38px;z-index:96;background:rgba(5,6,15,.94);border:1px solid #f5f1e833;
+  border-radius:10px;padding:10px 12px;max-width:62vw;backdrop-filter:blur(8px);pointer-events:auto}
+#ovPanel b{display:block;font:800 11px/1.4 system-ui;color:#B6FF00;margin-bottom:6px;letter-spacing:.4px}
+#ovPanel ul{list-style:none;margin:0;padding:0;max-height:46vh;overflow:auto}
+#ovPanel li{font:500 11px/1.7 system-ui;color:#F5F1E8;padding:2px 6px;border-radius:6px;cursor:pointer;white-space:nowrap}
+#ovPanel li:hover{background:#ffffff14}
+#ovPanel li.act{background:#FF3B3022;color:#fff;outline:1px solid #FF3B3088}
+#ovPanel li span{color:#8a8698;font-variant-numeric:tabular-nums}

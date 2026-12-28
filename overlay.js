@@ -2,6 +2,7 @@
 const WHATSAPP = '525669738485';            // El Ojitos: 52 + 10 dígitos (wa.me)
 const TOTAL = 197;
 const promo = Date.now() <= new Date('2026-12-31T23:59:59-06:00').getTime();
+const NOMBRES = ['TITULAR', 'GLASS 1 (presentación)', 'GLASS 2 (promo)', 'TARJETA CLARA (ideas)', 'MACBOOK (código)', 'VENTANA WINDOWS (taquería)', 'CELULAR ANDROID (mensajes)', ...(promo ? ['IPHONE (paquetes)'] : []), 'TARJETA FORMULARIO (WhatsApp)'];
 
 const mac = (t, h) => `<div class="mac"><div class="bar"><span class="dots"></span>${t}</div><div class="body">${h}</div></div>`;
 const win = (t, h) => `<div class="win"><div class="bar">${t}<span class="ctl">—▢✕</span></div><div class="body">${h}</div></div>`;
@@ -52,6 +53,7 @@ function show(paso) {
   });
 }
 window.ovStep = show; // gancho para sincronizar con el scroll del portafolio
+window.ovElems = els.map((el, i) => ({ el, desde: items[i][0], hasta: items[i][1], nombre: NOMBRES[i] || ('ELEMENTO ' + (i + 1)) }));
 
 ov.addEventListener('click', e => {
   if (!e.target.closest('[data-wa]')) return;
