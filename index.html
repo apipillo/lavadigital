@@ -3,12 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Secuencia</title>
+<title>Lava Digital | Páginas web para negocios en Tizayuca</title>
+<meta name="description" content="Diseño páginas web personalizadas para negocios de Tizayuca, Hidalgo y la zona. Capturo la esencia de tu marca. Promoción: paquetes desde $1,900 MXN.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://lavadigital.qd.je/">
+<meta property="og:title" content="Lava Digital | Páginas web para negocios en Tizayuca, Hidalgo">
+<meta property="og:description" content="Diseño páginas web personalizadas para negocios de Tizayuca, Hidalgo y la zona. Capturo la esencia de tu marca para que tu página se sienta tuya. Promoción: paquetes desde $1,900 MXN.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lavadigital.qd.je/">
+<meta property="og:image" content="https://lavadigital.qd.je/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060F">
+<link rel="preload" href="fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300E5FF'/%3E%3Cstop offset='.4' stop-color='%23FF2BD6'/%3E%3Cstop offset='.7' stop-color='%23FF7A00'/%3E%3Cstop offset='1' stop-color='%23B6FF00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2308070C'/%3E%3Cpath d='M32 14c8 10 14 16 14 24a14 14 0 1 1-28 0c0-8 6-14 14-24z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="overlay.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Lava Digital",
+  "description": "Diseño de páginas web para negocios de Tizayuca, Hidalgo y la zona. Diseño personalizado que captura la esencia de cada negocio.",
+  "url": "https://lavadigital.qd.je/",
+  "areaServed": ["Tizayuca", "Hidalgo", "México"],
+  "availableLanguage": "es",
+  "priceRange": "$1,900 - $3,500 MXN",
+  "makesOffer": [
+    {"@type": "Offer", "name": "Esencial", "price": "1900", "priceCurrency": "MXN", "description": "1 página larga moderna: servicios, galería, ubicación, WhatsApp + QR"},
+    {"@type": "Offer", "name": "Pro", "price": "2500", "priceCurrency": "MXN", "description": "Hasta 5 secciones + SEO local básico"},
+    {"@type": "Offer", "name": "Premium", "price": "3500", "priceCurrency": "MXN", "description": "Hasta 8 secciones: catálogo, testimonios, FAQ"}
+  ]
+}
+</script>
+<!-- Version MQ: fotogramas de mejor calidad (WebP q90 desde los PNG mejorados) -->
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:auto}
   body{background:#000;overflow-x:hidden}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   /* Franja de colores arriba y abajo (sin texto) */
   .franja{position:fixed;top:0;left:0;right:0;height:28px;z-index:80;
@@ -28,6 +63,7 @@
     padding:8px 12px;border-radius:8px;font-size:.78rem;color:#B9B6C9;
     backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
   .hud b{color:#F5F1E8}
+  body:not(.dep) .hud{display:none} /* contador oculto al público; visible con ?dep=1 */
 
   @media (prefers-reduced-motion: reduce){
     .stage{height:auto}
@@ -36,13 +72,14 @@
 </style>
 </head>
 <body>
+<h1 class="sr-only">Lava Digital — diseño de páginas web personalizadas para negocios en Tizayuca, Hidalgo</h1>
 <div class="franja"></div>
 <div class="barra" id="barra"></div>
 <div class="franja bottom"></div>
 
 <div class="stage" id="stage">
   <div class="fixed">
-    <canvas id="lienzo" width="1280" height="720"></canvas>
+    <canvas id="lienzo" width="1280" height="720" role="img" aria-label="Secuencia animada de diseño: lámpara de lava, burbujas de ideas, manos tecleando y un creador digital en su escritorio"></canvas>
   </div>
 </div>
 
@@ -51,6 +88,7 @@
 <script>
 (function(){
   'use strict';
+  if (new URLSearchParams(location.search).get('dep') === '1') document.body.classList.add('dep');
   const TOTAL_ORIGINALES = 240;
 
   // Fotogramas ELIMINADOS (números globales 0–239)
@@ -128,6 +166,7 @@
     deseado = idx;
     asegurarVentana(idx);
     pintar(deseado);
+    if (window.ovStep) window.ovStep(idx); // sincronizar overlay con el paso
   }
 
   asegurarVentana(0);
@@ -140,5 +179,6 @@
   onScroll();
 })();
 </script>
+<script src="overlay.js" defer></script>
 </body>
 </html>
